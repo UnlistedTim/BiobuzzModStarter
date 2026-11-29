@@ -60,7 +60,7 @@ public class Auto2 extends OpMode {
     private final Pose flowerLred = poseFactory.of(-51, -23, 180);
     private final Pose flowerLtranred = poseFactory.of(-40, 25, 90);
     private final Pose flowerHred = poseFactory.of(-24, 59, 99);
-    private final Pose cornerred= poseFactory.of(-60, -55, -100);
+    private final Pose cornerred= poseFactory.of(-59, -55, -90);
 
     private final Pose parkctlred = poseFactory.of(-47, -47, -90);
     private final Pose parkctlblue = poseFactory.of(47, 47, 90);
