@@ -60,7 +60,7 @@ public class Auto2 extends OpMode {
     private final Pose flowerLred = poseFactory.of(-51, -23, 180);
     private final Pose flowerLtranred = poseFactory.of(-40, 25, 90);
     private final Pose flowerHred = poseFactory.of(-24, 59, 99);
-    private final Pose cornerred= poseFactory.of(-59, -55, -90);
+    private final Pose cornerred= poseFactory.of(-60, -56, -95);
 
     private final Pose parkctlred = poseFactory.of(-47, -47, -90);
     private final Pose parkctlblue = poseFactory.of(47, 47, 90);
@@ -315,7 +315,7 @@ public class Auto2 extends OpMode {
 //            else  telemetry.addLine("Camera has issue! Pls check or restart it!!!!");
             if(colorRed)    telemetry.addLine("Red");
             else   telemetry.addLine("Blue");
-         if(DT)   telemetry.addLine("Auto wiht Delta T");
+            if(DT)   telemetry.addLine("Auto wiht Delta T");
 //            else  telemetry.addLine("Non-Row3 Path");
             telemetry.addLine("Gunner right bumper ------->  confirm");
             recevieinfo=false;
@@ -498,26 +498,49 @@ public class Auto2 extends OpMode {
                         follower.follow(pathshootLcornerred());
                     else
                         follower.follow(pathshootHcornerblue());
-                    pathState = 7;
+                    pathState = 5;
 
                 }
                 break;
 
 
-            case 7:
+            case 4:
                 if(!follower.isBusy()) {
-                    follower.manual(0.3,0,0);
+                    follower.manual(0.35,0,0);
                     rbga.timer(0);
                     intake();;
-                    pathState = 9;
+                    pathState = 5;
                 }
                 break;
 
+            case 5:
+                if(rbga.timer(800)) {
+                    follower.manual(0,0,0);
 
+                    pathState = 6;
+
+                }
+                break;
 //
+            case 6:
+                if(rbga.timer(1500)) {
+                    follower.manual(-0.15,0,0);
 
+                    pathState = 10;
+
+                }
+                break;
+
+            case 7:
+                if(rbga.timer(2100)) {
+                    follower.manual(0.3,0,0);
+
+                    pathState = 10;
+
+                }
+                break;
             case 9:
-                if(rbga.timer(1200)) {
+                if(rbga.timer(3000)) {
 
                     if(colorRed)
                         follower.follow(pathcornershootLred());
