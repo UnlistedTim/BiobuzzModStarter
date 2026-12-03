@@ -25,7 +25,7 @@ public class Auto2 extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private Pose pose,targetPose;
     private double targetH,flyCurrentVel,dist = 32 ,targetflyvel,Ty=0;//35.36
-    private double intaketarvel = 1800, intakecurvel;
+    private double intaketarvel = 1600, intakecurvel;
 
     private CRServo reverseRoller;
 
@@ -498,7 +498,7 @@ public class Auto2 extends OpMode {
                         follower.follow(pathshootLcornerred());
                     else
                         follower.follow(pathshootHcornerblue());
-                    pathState = 5;
+                    pathState = 4;
 
                 }
                 break;
@@ -514,7 +514,7 @@ public class Auto2 extends OpMode {
                 break;
 
             case 5:
-                if(rbga.timer(800)) {
+                if(rbga.timer(700)) {
                     follower.manual(0,0,0);
 
                     pathState = 6;
@@ -523,19 +523,19 @@ public class Auto2 extends OpMode {
                 break;
 //
             case 6:
-                if(rbga.timer(1500)) {
+                if(rbga.timer(1200)) {
                     follower.manual(-0.15,0,0);
 
-                    pathState = 10;
+                    pathState = 7;
 
                 }
                 break;
 
             case 7:
                 if(rbga.timer(2100)) {
-                    follower.manual(0.3,0,0);
+                    follower.manual(0.4,0,0);
 
-                    pathState = 10;
+                    pathState = 9;
 
                 }
                 break;

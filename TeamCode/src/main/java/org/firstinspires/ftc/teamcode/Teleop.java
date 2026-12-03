@@ -93,7 +93,7 @@ public class Teleop extends LinearOpMode  {
 
     public Follower follower;
 
-    public double flyCurrentVel = 0, targetFlyVel = 0,intaketarvel=1800,intakecurrentvel;
+    public double flyCurrentVel = 0, targetFlyVel = 0,intaketarvel=1600,intakecurrentvel;
     public boolean outtakePhase=false,timer=false,aligNing=false,driVeable=true, intakeTimer = false, outtakeTimer = false;
     private boolean flipperFlag=false,recevieinfo=false,intakejam=false,shooting=false,reversing=false;
 
