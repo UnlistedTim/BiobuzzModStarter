@@ -57,7 +57,7 @@ public class Auto2 extends OpMode {
 
     private final Pose  shootLtran1blue = poseFactory.of(10, -30, -90);
 
-    private final Pose flowerLred = poseFactory.of(-51, -23, 180);
+    private final Pose flowerLred = poseFactory.of(-52, -23, 180);
     private final Pose flowerLtranred = poseFactory.of(-40, 25, 90);
     private final Pose flowerHred = poseFactory.of(-24, 59, 99);
     private final Pose cornerred= poseFactory.of(-60, -56, -95);
@@ -69,7 +69,7 @@ public class Auto2 extends OpMode {
     private final Pose shootHtranblue = poseFactory.of(10, 25, -90);
     private final Pose shootLblue = poseFactory.of(22, -52, -81);
     private final Pose shootLtranblue = poseFactory.of(10, -30, 90);
-    private final Pose flowerHblue = poseFactory.of(51, 23, 0);
+    private final Pose flowerHblue = poseFactory.of(52, 23, 0);
     private final Pose flowerHtranblue = poseFactory.of(40, -25, -90);
     private final Pose flowerLblue = poseFactory.of(24, -59, -81);
     private final Pose cornerblue = poseFactory.of(60, 55, 80);
@@ -691,7 +691,7 @@ public class Auto2 extends OpMode {
 
 
             case 67:
-                if(rbga.timer(1000)) {
+                if(rbga.timer(800)) {
                     follower.manual(0,0,0);
                     pathState = 70;
                 }
@@ -699,7 +699,7 @@ public class Auto2 extends OpMode {
 
 
             case 70:
-                if(rbga.timer(2000)) {
+                if(rbga.timer(1800)) {
 
                 if(limedetect(limeindex)&&Ty>-5) {
                     pathState=72;
