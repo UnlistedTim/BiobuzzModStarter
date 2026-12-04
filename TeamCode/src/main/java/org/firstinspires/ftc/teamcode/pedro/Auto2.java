@@ -84,7 +84,7 @@ public class Auto2 extends OpMode {
     //  private double startX = -16.01 , startY = -60.89,startHeading=-90;
 
     public boolean recevieinfo=false,colorRed=true,configured=false,update=true,complete=false;
-    public boolean flagmiss=false,flagstarttarget=true;
+    public boolean flagmiss=false,flagstarttarget=false,flagsecondtarget=false;
 
    // public  Pose startPose = poseFactory.of(startX,startY,-90);
    public  Pose startPose ;
@@ -421,7 +421,7 @@ public class Auto2 extends OpMode {
      if(shootstep==2) {
 
 
-         if (rbga.timer(1600)) {
+         if (rbga.timer(1800)) {
              Blocker.setPosition(rbga.blockClose);
              intakeFront.setPower(0);
              intakeBack.setPower(0);
@@ -506,7 +506,7 @@ public class Auto2 extends OpMode {
 
             case 4:
                 if(!follower.isBusy()) {
-                    follower.manual(0.35,0,0);
+                    follower.manual(0.45,0,0);
                     rbga.timer(0);
                     intake();;
                     pathState = 5;
@@ -533,7 +533,7 @@ public class Auto2 extends OpMode {
 
             case 7:
                 if(rbga.timer(2100)) {
-                    follower.manual(0.4,0,0);
+                    follower.manual(0.45,0,0);
 
                     pathState = 9;
 
@@ -614,16 +614,25 @@ public class Auto2 extends OpMode {
 
 
             case 35:
-                if(rbga.timer(1000)) {
-                    follower.manual(0,0,0);
-                    pathState = 40;
+                if(rbga.timer(900)) {
+                  //  follower.manual(0,0,0);
+                    pathState = 36;
                   //  if(colorRed) limeindex=2;else limeindex=4;
                 }
                 break;
+            case 36:
+                if(!flagsecondtarget&&limedetect(limeindex)) flagsecondtarget=true;
+                if(rbga.timer(1000)) {
+                    follower.manual(0,0,0);
+                    pathState = 40;
+                    //  if(colorRed) limeindex=2;else limeindex=4;
+                }
+                break;
+
 
             case 40:
 
-                if(flagmiss||!DT||limedetect(limeindex)) pathState=60;
+                if(flagmiss||!DT||flagsecondtarget) pathState=60;
                 else
                 {
                 if(colorRed) follower.follow( pathsflowerHshootLred());
@@ -699,16 +708,20 @@ public class Auto2 extends OpMode {
 
 
             case 70:
+
+                if(!flagstarttarget && limedetect(limeindex)&&Ty>-5) {
+                    flagstarttarget=true;
+
+                }
                 if(rbga.timer(1800)) {
 
-                if(limedetect(limeindex)&&Ty>-5) {
-                    pathState=72;
-                    flagstarttarget=true;
-                }//redL tip high.
-                else {
-                    pathState=75;
-                    flagstarttarget=false;
-                }
+                    if(flagstarttarget) {
+                        pathState = 72;
+
+                    }//redL tip high.
+                    else {
+                        pathState=75;
+                    }
 
                 }
                 break;
@@ -837,6 +850,7 @@ public class Auto2 extends OpMode {
     void intake()
 
     {
+
         intakeFront.setPower(0.9);
         intakeBack.setPower(0.7);
 

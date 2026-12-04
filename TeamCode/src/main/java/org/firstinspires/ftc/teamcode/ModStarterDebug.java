@@ -2,19 +2,8 @@ package org.firstinspires.ftc.teamcode;
 
 import android.annotation.SuppressLint;
 
-// dist, speed, hood
-
-// 22.047, 1050, 0.31
-
-//25.76, 1060, 0.31
-
-//34.95 , 1090, 0.33
-
-//39.76, 1090, 0.335
-
-// 49, 1120, 0.34
-
-//57.4, 1130,  0.35
+//28.01, 1060, 0.32
+//23, 1050, 0.315
 
 
 
@@ -309,13 +298,15 @@ public class ModStarterDebug extends LinearOpMode  {
 
 
 
-//            dashboardTelemetry.addData("Flywhel vel", flyCurrentVel);
+            dashboardTelemetry.addData("Flywhel vel", flyCurrentVel);
 //            dashboardTelemetry.addData("Flywhel current", Flywheel.getCurrent(CurrentUnit.MILLIAMPS));
 //
-//            dashboardTelemetry.addData("Current X", pose.x());
-//            dashboardTelemetry.addData("Current Y", pose.y());
-//            dashboardTelemetry.addData("Current theta", Math.toDegrees(pose.heading()));
-//            dashboardTelemetry.addData("distance", dist);
+            dashboardTelemetry.addData("Current X", pose.x());
+            dashboardTelemetry.addData("Current Y", pose.y());
+            dashboardTelemetry.addData("Current theta", Math.toDegrees(pose.heading()));
+            dashboardTelemetry.addData("distance", dist);
+
+            dashboardTelemetry.update();
 
 //            mecanumRobotCentricDrive(-gamepad1.right_stick_y, gamepad1.right_stick_x, gamepad1.left_stick_x);
 
@@ -359,7 +350,7 @@ public class ModStarterDebug extends LinearOpMode  {
 
 
 
-            dashboardTelemetry.update();
+//            dashboardTelemetry.update();
 
 
 
@@ -474,9 +465,9 @@ public class ModStarterDebug extends LinearOpMode  {
         double velError = targetVel-currentVel;
         double pid = flyp * velError;
         double ff = flyv * targetVel + Math.signum(velError) * flys;
-        dashboardTelemetry.addData("Total power", pid+ff);
-        dashboardTelemetry.addData("PID", pid);
-        dashboardTelemetry.addData("FF", ff);
+//        dashboardTelemetry.addData("Total power", pid+ff);
+//        dashboardTelemetry.addData("PID", pid);
+//        dashboardTelemetry.addData("FF", ff);
 
         return pid + ff;
     }
@@ -487,15 +478,15 @@ public class ModStarterDebug extends LinearOpMode  {
         double velError = targetVel-currentVel;
         double pid = intakeP * velError;
         double ff = intakeV * targetVel + Math.signum(velError) * intakeS;
-        dashboardTelemetry.addData("Total power", pid+ff);
-        dashboardTelemetry.addData("PID", pid);
-        dashboardTelemetry.addData("FF", ff);
-        dashboardTelemetry.addData("current Vel intake", currentVel);
-        dashboardTelemetry.addData("target Vel intake", targetVel);
-
-
-
-        dashboardTelemetry.addData("Intake back current", intakeBack.getCurrent(CurrentUnit.MILLIAMPS));
+//        dashboardTelemetry.addData("Total power", pid+ff);
+//        dashboardTelemetry.addData("PID", pid);
+//        dashboardTelemetry.addData("FF", ff);
+//        dashboardTelemetry.addData("current Vel intake", currentVel);
+//        dashboardTelemetry.addData("target Vel intake", targetVel);
+//
+//
+//
+//        dashboardTelemetry.addData("Intake back current", intakeBack.getCurrent(CurrentUnit.MILLIAMPS));
 
         return pid + ff;
     }
@@ -580,7 +571,7 @@ public class ModStarterDebug extends LinearOpMode  {
 
     public double mecanumPID(double currentHeading, double targetHeading){
         double error = ((targetHeading - currentHeading + 540) % 360) - 180;
-        dashboardTelemetry.addData("error",error);
+//        dashboardTelemetry.addData("error",error);
         return drivePID.calculate(error) - Math.signum(error) * driveKs;
 
 
