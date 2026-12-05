@@ -421,13 +421,21 @@ public class Auto2 extends OpMode {
      if(shootstep==2) {
 
 
-         if (rbga.timer(1800)) {
-             Blocker.setPosition(rbga.blockClose);
+         if (rbga.timer(1400)) {
+
+             intakeFront.setPower(-0.9);
+
+             shootstep = 3;
+
+         }
+         if(shootstep==3&&rbga.timer(2100)) {
              intakeFront.setPower(0);
              intakeBack.setPower(0);
              reverseRoller.setPower(0);
-             shootstep = 0;
+             Blocker.setPosition(rbga.blockClose);
+             shootstep=0;
              return true;
+
          }
      }
 
