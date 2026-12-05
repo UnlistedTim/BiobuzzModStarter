@@ -399,9 +399,9 @@ public class Auto2 extends OpMode {
     }
 
     boolean shoot(){
-
+        intakeBack.setPower(rbga.intakePIDF(intakecurvel, intaketarvel));
         if (shootstep == 0){
-            intakeBack.setPower(rbga.intakePIDF(intakecurvel, intaketarvel));
+
             intakeFront.setPower(0.9);
             shootstep = 1;
 
