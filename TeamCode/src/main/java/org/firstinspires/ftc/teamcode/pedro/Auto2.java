@@ -430,9 +430,9 @@ public class Auto2 extends OpMode {
          }
          if(shootstep==3&&rbga.timer(2100)) {
              intakeFront.setPower(0);
-             intakeBack.setPower(0);
+             intakeBack.setPower(0.4);
              reverseRoller.setPower(0);
-             Blocker.setPosition(rbga.blockClose);
+            // Blocker.setPosition(rbga.blockClose);
              shootstep=0;
              return true;
 
@@ -858,7 +858,7 @@ public class Auto2 extends OpMode {
     void intake()
 
     {
-
+        Blocker.setPosition(rbga.blockClose);
         intakeFront.setPower(0.9);
         intakeBack.setPower(0.7);
 
