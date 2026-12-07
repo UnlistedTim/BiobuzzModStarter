@@ -33,6 +33,9 @@ public class Auto2 extends OpMode {
     private  int limeindex=1;
     private boolean DT=false,end=false;
 
+    private boolean seeTag = false;
+
+
 
 
     ElapsedTime autotime = new ElapsedTime();
@@ -175,7 +178,6 @@ public class Auto2 extends OpMode {
     }
     private Path pathshootHparkblue(){
         return Paths.curve(shootHblue, parkctlblue,parkblue).constant(Math.toRadians(90));
-
     }
 
 //blue
@@ -237,7 +239,8 @@ public class Auto2 extends OpMode {
     }
 
     private Path pathshootLparkblue() {
-        return Paths.path(shootLflowerHtranblue, flowerHtranparkblue);
+        return Paths.path( shootLflowerHtranblue, flowerHtranparkblue);
+
     }
 
     private Path pathshootHflowerHblue(){
@@ -428,17 +431,17 @@ public class Auto2 extends OpMode {
              shootstep = 3;
 
          }
-         if(shootstep==3&&rbga.timer(2100)) {
-             intakeFront.setPower(0);
-             intakeBack.setPower(0.4);
-             reverseRoller.setPower(0);
-            // Blocker.setPosition(rbga.blockClose);
-             shootstep=0;
-             return true;
 
-         }
      }
+        if(shootstep==3&&rbga.timer(2100)) {
+            intakeFront.setPower(0);
+            intakeBack.setPower(0.4);
+            reverseRoller.setPower(0);
+            // Blocker.setPosition(rbga.blockClose);
+            shootstep=0;
+            return true;
 
+        }
 
         return false;
     }
@@ -477,7 +480,7 @@ public class Auto2 extends OpMode {
 
     void Pathupdate1() {
 
-        if(autotime.seconds()>89&&!complete) { pathState=90;end=true;}
+        if(autotime.seconds()>29&&!complete) { pathState=90;end=true;}
         switch (pathState) {
 
 
@@ -532,7 +535,7 @@ public class Auto2 extends OpMode {
 //
             case 6:
                 if(rbga.timer(1200)) {
-                    follower.manual(-0.15,0,0);
+                    follower.manual(-0.2,0,0);
 
                     pathState = 7;
 
@@ -540,7 +543,7 @@ public class Auto2 extends OpMode {
                 break;
 
             case 7:
-                if(rbga.timer(2100)) {
+                if(rbga.timer(1700)) {
                     follower.manual(0.45,0,0);
 
                     pathState = 9;
@@ -548,7 +551,7 @@ public class Auto2 extends OpMode {
                 }
                 break;
             case 9:
-                if(rbga.timer(3000)) {
+                if(rbga.timer(2800)) {
 
                     if(colorRed)
                         follower.follow(pathcornershootLred());
@@ -716,11 +719,13 @@ public class Auto2 extends OpMode {
 
 
             case 70:
-
-                if(!flagstarttarget && limedetect(limeindex)&&Ty>-5) {
-                    flagstarttarget=true;
-
+                if (!seeTag){
+                    if(limedetect(limeindex)){
+                        seeTag=true;
+                        if(Ty>-8) flagstarttarget=true;
+                    }
                 }
+
                 if(rbga.timer(1800)) {
 
                     if(flagstarttarget) {
@@ -739,7 +744,7 @@ public class Auto2 extends OpMode {
                         follower.follow(pathflowerLshootLred());
 
                     else
-                        follower.follow(pathflowerHshootLblue());
+                        follower.follow(pathflowerHshootHblue());
 
                     pathState = 77;
 
@@ -752,7 +757,7 @@ public class Auto2 extends OpMode {
                 if(colorRed)
                     follower.follow(pathflowerLshootHred());
                 else
-                  follower.follow(pathflowerHshootHblue());
+                  follower.follow(pathflowerHshootLblue());
 
                 pathState = 77;
 

@@ -298,13 +298,13 @@ public class ModStarterDebug extends LinearOpMode  {
 
 
 
-            dashboardTelemetry.addData("Flywhel vel", flyCurrentVel);
-//            dashboardTelemetry.addData("Flywhel current", Flywheel.getCurrent(CurrentUnit.MILLIAMPS));
-//
-            dashboardTelemetry.addData("Current X", pose.x());
-            dashboardTelemetry.addData("Current Y", pose.y());
-            dashboardTelemetry.addData("Current theta", Math.toDegrees(pose.heading()));
-            dashboardTelemetry.addData("distance", dist);
+//            dashboardTelemetry.addData("Flywhel vel", flyCurrentVel);
+////            dashboardTelemetry.addData("Flywhel current", Flywheel.getCurrent(CurrentUnit.MILLIAMPS));
+////
+//            dashboardTelemetry.addData("Current X", pose.x());
+//            dashboardTelemetry.addData("Current Y", pose.y());
+//            dashboardTelemetry.addData("Current theta", Math.toDegrees(pose.heading()));
+//            dashboardTelemetry.addData("distance", dist);
 
             dashboardTelemetry.update();
 
@@ -478,15 +478,15 @@ public class ModStarterDebug extends LinearOpMode  {
         double velError = targetVel-currentVel;
         double pid = intakeP * velError;
         double ff = intakeV * targetVel + Math.signum(velError) * intakeS;
-//        dashboardTelemetry.addData("Total power", pid+ff);
-//        dashboardTelemetry.addData("PID", pid);
-//        dashboardTelemetry.addData("FF", ff);
-//        dashboardTelemetry.addData("current Vel intake", currentVel);
-//        dashboardTelemetry.addData("target Vel intake", targetVel);
+        dashboardTelemetry.addData("Total power", pid+ff);
+        dashboardTelemetry.addData("PID", pid);
+        dashboardTelemetry.addData("FF", ff);
+        dashboardTelemetry.addData("current Vel intake", currentVel);
+        dashboardTelemetry.addData("target Vel intake", targetVel);
 //
 //
 //
-//        dashboardTelemetry.addData("Intake back current", intakeBack.getCurrent(CurrentUnit.MILLIAMPS));
+        dashboardTelemetry.addData("Intake back current", intakeBack.getCurrent(CurrentUnit.MILLIAMPS));
 
         return pid + ff;
     }
