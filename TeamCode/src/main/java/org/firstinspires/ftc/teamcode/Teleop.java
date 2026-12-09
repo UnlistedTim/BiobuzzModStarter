@@ -28,6 +28,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 
@@ -60,7 +61,7 @@ public class Teleop extends LinearOpMode  {
     public double colorFactor = 1;
 
 
-    double dist = 0;
+    double dist = 0,avgCurrent=0;
 
 
 
@@ -93,7 +94,7 @@ public class Teleop extends LinearOpMode  {
 
     public Follower follower;
 
-    public double flyCurrentVel = 0, targetFlyVel = 0,intaketarvel=1600,intakecurrentvel;
+    public double flyCurrentVel = 0, targetFlyVel = 0,intaketarvel=1600,intakecurrentvel,intakekecurrent;
     public boolean outtakePhase=false,timer=false,aligNing=false,driVeable=true, intakeTimer = false, outtakeTimer = false;
     private boolean flipperFlag=false,recevieinfo=false,intakejam=false,shooting=false,reversing=false;
 
@@ -101,7 +102,9 @@ public class Teleop extends LinearOpMode  {
     double[] stoptime = new double[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
     public final int intake = 0, outtake = 1,flip=2,align=3,reverse=4;
-    public int intakestep=0;
+    public int intakestep=0,outtakestate=0;
+   // double []   currentBuffer= {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
     FtcDashboard dashboard = FtcDashboard.getInstance();
 
     ElapsedTime runtime = new ElapsedTime();
@@ -254,11 +257,11 @@ public class Teleop extends LinearOpMode  {
                 case ALIGN:
 
 
-                    if(align()||stoptimers(2000,align)) {
+                    if(align()||stoptimers(1500,align)) {
 
                            state=State.OUTTAKE;
                           // intakeBack.setPower(-0.7);
-                      //  stoptimers(0,outtake);
+                        stoptimers(0,outtake);
 
                         }
 
@@ -270,28 +273,49 @@ public class Teleop extends LinearOpMode  {
 
                 case OUTTAKE:
 
-                    if ( !shooting && (Math.abs(flyCurrentVel - targetFlyVel) <40))
-                    {
-                      //  intakeBack.setPower(0.5);
-                        Blocker.setPosition(rbg.blockOpen);
-                        reverseRoller.setPower(0.8);
-                        stoptimers(0,outtake);
-                        shooting = true;//
-//                        intakeBack.setPower(0.7);
-                      intakeFront.setPower(0.9);
+                    switch (outtakestate) {
+
+                        case 0:
+                        if (!shooting && (Math.abs(flyCurrentVel - targetFlyVel) < 40)) {
+                            //  intakeBack.setPower(0.5);
+                            Blocker.setPosition(rbg.blockOpen);
+                            reverseRoller.setPower(0.8);
+                            stoptimers(0, outtake);
+                            shooting = true;
+                            rbg.bufferIndex=0;rbg.sampleCount=1;avgCurrent=0;
+                            intakeFront.setPower(0.9);
+                            outtakestate=1;
+
+                        }
+                        break;
+
+                        case 1:
+
+
+                            if(stoptimers(500,outtake)){
+
+                                if(rbg.avgCurrent>3800 ) outtakestate=2;
+                                else outtakestate=3;
+                            }
+
+                            break;
+                        case 2: if(intakejam()) outtakestate=3;
+                            break;
+
+                        case 3:
+
+                        if ((Math.abs(gamepad1.right_stick_y) > 0.15 || Math.abs(gamepad1.right_stick_x) > 0.15)) {
+                            outtakePhase = false;
+                            state = State.IDLE;
+                            driVeable = true;
+                            shooting = false;
+                            Blocker.setPosition(rbg.blockClose);
+                            reverseRoller.setPower(0);
+                        }
+                        break;
+
+
                     }
-
-
-                    if(shooting&&(Math.abs(gamepad1.right_stick_y)>0.15 || Math.abs(gamepad1.right_stick_x) > 0.15)) {
-                        outtakePhase=false;
-                        state=State.IDLE;
-                        driVeable=true;
-                        shooting=false;
-                        Blocker.setPosition(rbg.blockClose);
-                        reverseRoller.setPower(0);
-                    }
-
-                    break;
 
             }
 
@@ -348,35 +372,17 @@ public class Teleop extends LinearOpMode  {
         Hood.setPosition(rbg.flyHood(dist));
         targetFlyVel = rbg.flySpeed(dist);
         intakecurrentvel=intakeBack.getVelocity();
-        if(shooting) intakeBack.setPower(rbg.intakePIDF(intakecurrentvel,intaketarvel));
+        if(shooting) {
+
+            intakeBack.setPower(rbg.intakePIDF(intakecurrentvel,intaketarvel));
+            intakekecurrent=intakeBack.getCurrent(CurrentUnit.MILLIAMPS);
+            rbg.updateCurrentFilter(intakekecurrent);
+
+        }
         flyWheel.setPower(rbg.flyPIDF(flyCurrentVel,targetFlyVel));
 
     }
 
-    public boolean timeraction()
-
-    {
-//       if(intakeTimer ){
-//           if (stoptimers(1000,intake)) {
-//               intakeFront.setPower(0);
-//               intakeTimer = false;
-//               return true;
-//           }
-//       }
-
-//       if (outtakeTimer){
-//           if (stoptimers(1000,outtake)) {
-//               Blocker.setPosition(rbg.blockClose);
-//               outtakeTimer = false;
-//               return true;
-//           }
-//
-//       }
-
-
-       return false;
-
-    }
 
 
 
@@ -398,29 +404,18 @@ public class Teleop extends LinearOpMode  {
 
 
            case 1:
-               if(stoptimers(1000,intake)) {
+               if(stoptimers(600,intake)) {
                   // intakeBack.setPower(0.7);
                   intakeFront.setPower(0.9);
                    intakestep=0;
-                   //intakestep=5;
+                  ;
                    return true;
                }
-
-
-
-
                break;
-
-
-
 
                }
 
-
        return false;
-
-
-
 
 
    }

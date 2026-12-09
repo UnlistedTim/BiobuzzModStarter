@@ -16,6 +16,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.base;
 
 
@@ -76,6 +77,7 @@ public class Auto2 extends OpMode {
     private final Pose flowerHtranblue = poseFactory.of(40, -25, -90);
     private final Pose flowerLblue = poseFactory.of(24, -59, -81);
     private final Pose cornerblue = poseFactory.of(60, 55, 80);
+    private double avgintakecurrent;
 
 
 
@@ -402,45 +404,63 @@ public class Auto2 extends OpMode {
     }
 
     boolean shoot(){
+
         intakeBack.setPower(rbga.intakePIDF(intakecurvel, intaketarvel));
-        if (shootstep == 0){
+        switch(shootstep) {
 
-            intakeFront.setPower(0.9);
-            shootstep = 1;
+            case 0:
 
-        }
+                intakeFront.setPower(0.9);
+                shootstep = 1;
+                break;
 
-       if(shootstep==1 &&(Math.abs(flyCurrentVel - targetflyvel)<40)) {
+            case 1:
 
-           Blocker.setPosition(rbga.blockOpen);
-          reverseRoller.setPower(0.8);
-           shootstep=2;
-           rbga.timer(0);
+            if (Math.abs(flyCurrentVel - targetflyvel) < 40) {
+
+                Blocker.setPosition(rbga.blockOpen);
+                reverseRoller.setPower(0.8);
+                shootstep = 2;
+                rbga.timer(0);
+            }
+            break;
+
+            case 2:
+
+                if (rbga.timer(800)) {
+
+                    if (avgintakecurrent > 3400) {
+                        intakeFront.setPower(-0.9);
+                        shootstep = 3;
+                    }
+                    else shootstep =4;
+
+                }
+                break;
 
 
 
-       }
+          case 3:
 
-     if(shootstep==2) {
+              if(rbga.timer(1400)) {
+                  intakeFront.setPower(0.9);
+                  shootstep=4;
+              }
+              break;
 
+        case 4:
 
-         if (rbga.timer(1400)) {
+            if ( rbga.timer(1900)) {
+                intakeFront.setPower(0);
+                intakeBack.setPower(0.4);
+                reverseRoller.setPower(0);
+                 shootstep = 0;
+                 rbga.bufferIndex=0;
+                 rbga.sampleCount=1;
+                 rbga.avgCurrent=0;
+                return true;
 
-             intakeFront.setPower(-0.9);
-
-             shootstep = 3;
-
-         }
-
-     }
-        if(shootstep==3&&rbga.timer(2100)) {
-            intakeFront.setPower(0);
-            intakeBack.setPower(0.4);
-            reverseRoller.setPower(0);
-            // Blocker.setPosition(rbga.blockClose);
-            shootstep=0;
-            return true;
-
+            }
         }
 
         return false;
@@ -471,7 +491,11 @@ public class Auto2 extends OpMode {
         targetH = Math.toDegrees(Math.atan2(pose.y()-targetPose.y() , pose.x()-targetPose.x() ));
         if(targetH<0) targetH=targetH+360;
 
-        Hood.setPosition(rbga.flyHood(dist));
+       if(shootstep>0) {
+           Hood.setPosition(rbga.flyHood(dist));
+           avgintakecurrent=rbga.updateCurrentFilter(intakeBack.getCurrent(CurrentUnit.AMPS));
+
+       }
         flyWheel.setPower(rbga.flyPIDF(flyCurrentVel,targetflyvel) );
 
     }
@@ -535,7 +559,7 @@ public class Auto2 extends OpMode {
 //
             case 6:
                 if(rbga.timer(1200)) {
-                    follower.manual(-0.2,0,0);
+                    follower.manual(-0.1,-0.3,0);
 
                     pathState = 7;
 
@@ -544,7 +568,7 @@ public class Auto2 extends OpMode {
 
             case 7:
                 if(rbga.timer(1700)) {
-                    follower.manual(0.45,0,0);
+                    follower.manual(0.45,0.3,0);
 
                     pathState = 9;
 
@@ -570,7 +594,7 @@ public class Auto2 extends OpMode {
                     if(limedetect(limeindex)) pathState=11;
                     else
                     { dist= 31.78;
-                        pathState=12;
+                        pathState=14;
                     }
                 }
 
@@ -579,21 +603,38 @@ public class Auto2 extends OpMode {
             case 11:
                 if(shoot()) {
 
-                    pathState=12;
+                  if(DT)  pathState=12 ;else pathState=14;
                     flagmiss=true;
                    rbga.timer(0);
 
                 }
                 break;
+
             case 12:
-                if(!DT||!limedetect(limeindex)||rbga.timer(1500)) {
-                    if(colorRed) limeindex=2;else limeindex=4;
-                    Limelight.pipelineSwitch(limeindex);
-                    Limelight.start();
-                    if(colorRed) follower.follow(pathshootLshootHred());
-                    else follower.follow(pathshootHshootLblue());
-                    pathState=15;
+                if(!limedetect(limeindex)||rbga.timer(1500)){
+                    rbga.timer(0);
+                    pathState=13;
                 }
+                break;
+
+            case 13:
+                if(rbga.timer(1500) )
+                   pathState=14;
+               break;
+
+            case 14:
+
+             if(colorRed) {
+                 follower.follow(pathshootLshootHred());
+                 limeindex=2;}
+              else {
+                  follower.follow(pathshootHshootLblue());
+                  limeindex=4;
+              }
+                Limelight.pipelineSwitch(limeindex);
+                Limelight.start();
+                pathState=15;
+
                 break;
 
 
@@ -648,12 +689,19 @@ public class Auto2 extends OpMode {
                 {
                 if(colorRed) follower.follow( pathsflowerHshootLred());
                 else follower.follow( pathsflowerLshootHblue());
-                pathState=45;
+                pathState=44;
                 }
 
                 if(colorRed) limeindex=1; else limeindex=3;
                 Limelight.pipelineSwitch(limeindex);
                 Limelight.start();
+                break;
+
+            case 44:
+                if(follower.distanceToEndpoint() < 60) {
+                    Flipper.setPosition(rbga.flipperCollapse);
+                    pathState = 45;
+                }
                 break;
 
            case 45:
@@ -669,7 +717,7 @@ public class Auto2 extends OpMode {
                     follower.follow(pathshootLflowerLred());
                 else
                     follower.follow(pathshootHflowerHblue());
-                Flipper.setPosition(rbga.flippermid);
+               Flipper.setPosition(rbga.flippermid);
                 pathState = 62;
             }
 
@@ -683,7 +731,7 @@ public class Auto2 extends OpMode {
                     else {
                         follower.follow(pathflowerLflowerHblue());
                     }
-                    Flipper.setPosition(rbga.flippermid);
+                    //Flipper.setPosition(rbga.flippermid);
                     pathState = 62;
                 }
                 break;

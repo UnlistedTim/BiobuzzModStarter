@@ -21,6 +21,7 @@ public class base  {// to save common data and function.
 
     public final double driveKs = 0.1;
    public ElapsedTime basetime = new ElapsedTime();
+    double []   currentBuffer= {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
     boolean rotating = false;
     InterpLUT Flylut = new InterpLUT();
@@ -65,13 +66,14 @@ public class base  {// to save common data and function.
     public double Xred = 58, Xb = Xred + 24;
 
     public double Yback = 54, Yfront = Yback + 2*18;
-    public double posex,posey;
+    public double avgCurrent;
 
 
 
-    public static double blockerPos = 0.27; //0.27 up 0.63 collapse
 
-    public final int shootVel = 1180;
+
+    public final int WINDOW_SIZE=10;
+    public int bufferIndex=0,sampleCount=1;
     public Follower follower;
 
     public double flyCurrentVel = 0, targetFlyVel = 0;
@@ -136,6 +138,29 @@ public class base  {// to save common data and function.
         return pid + ff;
     }
 
+    public double updateCurrentFilter(double value) {
+
+        currentBuffer[bufferIndex] = value;
+
+        bufferIndex =
+                (bufferIndex + 1) % WINDOW_SIZE;
+
+        if (sampleCount < WINDOW_SIZE) {
+            sampleCount++;
+        }
+
+        double sum = 0;
+
+        for (int i = 0; i < sampleCount; i++) {
+
+            sum += currentBuffer[i];
+
+        }
+        avgCurrent = sum / sampleCount;
+
+       return avgCurrent ;
+
+    }
 
 
     public boolean timer(double period ) {
