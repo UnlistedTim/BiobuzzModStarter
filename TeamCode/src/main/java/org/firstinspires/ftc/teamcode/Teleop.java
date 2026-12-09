@@ -276,30 +276,29 @@ public class Teleop extends LinearOpMode  {
                     switch (outtakestate) {
 
                         case 0:
-                        if (!shooting && (Math.abs(flyCurrentVel - targetFlyVel) < 40)) {
+                             if (!shooting && (Math.abs(flyCurrentVel - targetFlyVel) < 40)) {
                             //  intakeBack.setPower(0.5);
-                            Blocker.setPosition(rbg.blockOpen);
-                            reverseRoller.setPower(0.8);
-                            stoptimers(0, outtake);
-                            shooting = true;
-                            rbg.bufferIndex=0;rbg.sampleCount=1;avgCurrent=0;
-                            intakeFront.setPower(0.9);
-                            outtakestate=1;
+                                 Blocker.setPosition(rbg.blockOpen);
+                                 reverseRoller.setPower(0.8);
+                                 stoptimers(0, outtake);
+                                 shooting = true;
+                                 rbg.bufferIndex=0;rbg.sampleCount=1;avgCurrent=0;
+                                 intakeFront.setPower(0.9);
+                                 outtakestate=1;
 
-                        }
-                        break;
+                                }
+                                break;
 
                         case 1:
 
 
                             if(stoptimers(500,outtake)){
 
-                                if(rbg.avgCurrent>3800 ) outtakestate=2;
-                                else outtakestate=3;
+                                if(rbg.avgCurrent>3500 ) intakejam=true;
+                                outtakestate=3;
                             }
 
-                            break;
-                        case 2: if(intakejam()) outtakestate=3;
+
                             break;
 
                         case 3:
@@ -404,11 +403,11 @@ public class Teleop extends LinearOpMode  {
 
 
            case 1:
-               if(stoptimers(600,intake)) {
+               if(stoptimers(500,intake)) {
                   // intakeBack.setPower(0.7);
                   intakeFront.setPower(0.9);
                    intakestep=0;
-                  ;
+
                    return true;
                }
                break;

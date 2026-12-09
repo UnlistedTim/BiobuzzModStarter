@@ -429,11 +429,12 @@ public class Auto2 extends OpMode {
 
                 if (rbga.timer(800)) {
 
-                    if (avgintakecurrent > 3400) {
+                    if (avgintakecurrent > 3200) {
                         intakeFront.setPower(-0.9);
                         shootstep = 3;
                     }
                     else shootstep =4;
+                    rbga.timer(0);
 
                 }
                 break;
@@ -442,15 +443,16 @@ public class Auto2 extends OpMode {
 
           case 3:
 
-              if(rbga.timer(1400)) {
+              if(rbga.timer(500)) {
                   intakeFront.setPower(0.9);
+                  rbga.timer(0);
                   shootstep=4;
               }
               break;
 
         case 4:
 
-            if ( rbga.timer(1900)) {
+            if ( rbga.timer(500)) {
                 intakeFront.setPower(0);
                 intakeBack.setPower(0.4);
                 reverseRoller.setPower(0);
@@ -558,7 +560,7 @@ public class Auto2 extends OpMode {
                 break;
 //
             case 6:
-                if(rbga.timer(1200)) {
+                if(rbga.timer(1500)) {
                     follower.manual(-0.1,-0.3,0);
 
                     pathState = 7;
@@ -567,7 +569,7 @@ public class Auto2 extends OpMode {
                 break;
 
             case 7:
-                if(rbga.timer(1700)) {
+                if(rbga.timer(2000)) {
                     follower.manual(0.45,0.3,0);
 
                     pathState = 9;
@@ -604,8 +606,8 @@ public class Auto2 extends OpMode {
                 if(shoot()) {
 
                   if(DT)  pathState=12 ;else pathState=14;
-                    flagmiss=true;
-                   rbga.timer(0);
+                  flagmiss=true;
+                  rbga.timer(0);
 
                 }
                 break;
@@ -618,7 +620,7 @@ public class Auto2 extends OpMode {
                 break;
 
             case 13:
-                if(rbga.timer(1500) )
+                if(rbga.timer(2000) )
                    pathState=14;
                break;
 
