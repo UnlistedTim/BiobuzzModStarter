@@ -310,6 +310,7 @@ public class Teleop extends LinearOpMode  {
                             shooting = false;
                             Blocker.setPosition(rbg.blockClose);
                             reverseRoller.setPower(0);
+                            outtakestate=0;
                         }
                         break;
 
