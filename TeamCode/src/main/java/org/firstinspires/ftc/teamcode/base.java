@@ -174,7 +174,7 @@ public class base  {// to save common data and function.
     }
 
     public double flySpeed(double dist){
-        if (dist < 56.6 && dist > 20.7) {
+        if (dist < 72 && dist > 22.1) {
 
             return Flylut.get(dist);// Tx offset
 
@@ -186,7 +186,7 @@ public class base  {// to save common data and function.
 
     }
     public double flyHood(double dist){
-        if (dist < 56.6 && dist > 20.7) {
+        if (dist < 73 && dist > 22.1) {
 
             return Hoodlut.get(dist);
 
@@ -210,13 +210,14 @@ public class base  {// to save common data and function.
 //       Flylut.add(200,1400); Hoodlut.add(200,0.39);
 
        Flylut.add(0 , 900); Hoodlut.add(0 , 0.31);
-       Flylut.add(22.047 , 1050); Hoodlut.add(22.047 , 0.31);
-       Flylut.add(25.76 , 1060); Hoodlut.add(25.76 , 0.31);
-       Flylut.add(34.95,1090); Hoodlut.add(34.95,0.33);
-       Flylut.add(39.76,1090); Hoodlut.add(39.76,0.335);
-       Flylut.add(49,1120); Hoodlut.add(49,0.34);
-       Flylut.add(57.4,1130); Hoodlut.add(57.4,0.35);
-       Flylut.add(200,1400); Hoodlut.add(200,0.38);
+       Flylut.add(22.2 , 1040); Hoodlut.add(22.2 , 0.31);
+       Flylut.add(27.26 , 1050); Hoodlut.add(27.26 , 0.315);
+       Flylut.add(35.21,1070); Hoodlut.add(35.21,0.33);
+       Flylut.add(42.6,1090); Hoodlut.add(42.6,0.34);
+       Flylut.add(50.28,1110); Hoodlut.add(50.28,0.345);
+       Flylut.add(58.94,1140); Hoodlut.add(58.94,0.35);
+       Flylut.add(71.9,1200); Hoodlut.add(71.9,0.37);
+       Flylut.add(200,1240); Hoodlut.add(200,0.38);
 
         Flylut.createLUT();
         Hoodlut.createLUT();

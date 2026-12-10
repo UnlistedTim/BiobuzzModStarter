@@ -452,7 +452,7 @@ public class Auto2 extends OpMode {
 
         case 4:
 
-            if ( rbga.timer(500)) {
+            if ( rbga.timer(800)) {
                 intakeFront.setPower(0);
                 intakeBack.setPower(0.4);
                 reverseRoller.setPower(0);
@@ -595,7 +595,7 @@ public class Auto2 extends OpMode {
                 if (!follower.isBusy()){
                     if(limedetect(limeindex)) pathState=11;
                     else
-                    { dist= 31.78;
+                    { dist= 32.5;
                         pathState=14;
                     }
                 }
@@ -780,7 +780,7 @@ public class Auto2 extends OpMode {
                 if (!seeTag){
                     if(limedetect(limeindex)){
                         seeTag=true;
-                        if(Ty>-8) flagstarttarget=true;
+                        if(Ty>-12) flagstarttarget=true;
                     }
                 }
 
@@ -793,7 +793,7 @@ public class Auto2 extends OpMode {
                     }//redL tip high.
                     else {
                         pathState=75;
-                        dist=31.78;
+                        dist=32.5;
                     }
 
                 }

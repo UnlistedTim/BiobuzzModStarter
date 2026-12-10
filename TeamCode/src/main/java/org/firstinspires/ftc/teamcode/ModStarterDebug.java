@@ -2,8 +2,21 @@ package org.firstinspires.ftc.teamcode;
 
 import android.annotation.SuppressLint;
 
-//28.01, 1060, 0.32
-//23, 1050, 0.315
+//22.2 1040 0.31
+
+//27.26 1050, 0.315
+
+
+
+//35.21 1070 0.33
+
+//42.6 1090 0.34
+
+//50.28 1110, 0.345
+
+//58.94 1140 0.35
+
+//71.9 1200 0.37
 
 
 
@@ -188,6 +201,9 @@ public class ModStarterDebug extends LinearOpMode  {
     public static double driveP = 0.01, driveI = 0, driveD = 0.0008, driveKs = 0.09;
 
 
+    public static int openDoor = 0;
+
+
 
 
 
@@ -259,6 +275,18 @@ public class ModStarterDebug extends LinearOpMode  {
 
             targetHeading = Math.toDegrees(Math.atan2(targetPose.y() - pose.y(), targetPose.x() - pose.x()));
 
+            if (openDoor == 1){
+                Blocker.setPosition(0.15);
+                reverseRoller.setPower(0.9);
+
+            }
+
+            else if (openDoor == 0){
+                Blocker.setPosition(0.4);
+                reverseRoller.setPower(0);
+
+            }
+
 
 
 
@@ -275,7 +303,6 @@ public class ModStarterDebug extends LinearOpMode  {
 
 
 
-            reverseRoller.setPower(reverseRollerPower);
 
 
 
@@ -283,7 +310,7 @@ public class ModStarterDebug extends LinearOpMode  {
 
             Flipper.setPosition(flipperPos);
 
-            Blocker.setPosition(blockerPos);
+//            Blocker.setPosition(blockerPos);
 
             intakeFront.setPower(intakeFrontPower);
 
@@ -298,13 +325,13 @@ public class ModStarterDebug extends LinearOpMode  {
 
 
 
-//            dashboardTelemetry.addData("Flywhel vel", flyCurrentVel);
+            dashboardTelemetry.addData("Flywhel vel", flyCurrentVel);
 ////            dashboardTelemetry.addData("Flywhel current", Flywheel.getCurrent(CurrentUnit.MILLIAMPS));
 ////
 //            dashboardTelemetry.addData("Current X", pose.x());
 //            dashboardTelemetry.addData("Current Y", pose.y());
 //            dashboardTelemetry.addData("Current theta", Math.toDegrees(pose.heading()));
-//            dashboardTelemetry.addData("distance", dist);
+            dashboardTelemetry.addData("distance", dist);
 
             dashboardTelemetry.update();
 
@@ -315,20 +342,17 @@ public class ModStarterDebug extends LinearOpMode  {
 //            }
             drivePID.setPID(driveP,driveI,driveD);
             result=Limelight.getLatestResult();
-            if(result.isValid())  {
-                Tx=result.getTx();
-                Ty=result.getTy();
-            }
-            else {
-                Tx=1000;
-                Ty=1000;
-            }
+//            if(result.isValid())  {
+//                Tx=result.getTx();
+//                Ty=result.getTy();
+//            }
+//            else {
+//                Tx=1000;
+//                Ty=1000;
+//            }
 
 
-            telemetry.addData("Limelight see?", result.isValid());
-            telemetry.addData("Tx", Tx);
-            telemetry.addData("Ty", Ty);
-            telemetry.update();
+
 
 
             double turn =  mecanumPID(Math.toDegrees(pose.heading()),targetHeadingPIDTest);
@@ -478,15 +502,15 @@ public class ModStarterDebug extends LinearOpMode  {
         double velError = targetVel-currentVel;
         double pid = intakeP * velError;
         double ff = intakeV * targetVel + Math.signum(velError) * intakeS;
-        dashboardTelemetry.addData("Total power", pid+ff);
-        dashboardTelemetry.addData("PID", pid);
-        dashboardTelemetry.addData("FF", ff);
-        dashboardTelemetry.addData("current Vel intake", currentVel);
-        dashboardTelemetry.addData("target Vel intake", targetVel);
-//
-//
-//
-        dashboardTelemetry.addData("Intake back current", intakeBack.getCurrent(CurrentUnit.MILLIAMPS));
+//        dashboardTelemetry.addData("Total power", pid+ff);
+//        dashboardTelemetry.addData("PID", pid);
+//        dashboardTelemetry.addData("FF", ff);
+//        dashboardTelemetry.addData("current Vel intake", currentVel);
+//        dashboardTelemetry.addData("target Vel intake", targetVel);
+////
+////
+////
+//        dashboardTelemetry.addData("Intake back current", intakeBack.getCurrent(CurrentUnit.MILLIAMPS));
 
         return pid + ff;
     }
