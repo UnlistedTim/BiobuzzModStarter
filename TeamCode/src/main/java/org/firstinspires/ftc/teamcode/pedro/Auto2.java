@@ -561,7 +561,7 @@ public class Auto2 extends OpMode {
 //
             case 6:
                 if(rbga.timer(1500)) {
-                    follower.manual(-0.1,-0.3,0);
+                    follower.manual(-0.1,0.3,0);
 
                     pathState = 7;
 
@@ -570,7 +570,7 @@ public class Auto2 extends OpMode {
 
             case 7:
                 if(rbga.timer(2000)) {
-                    follower.manual(0.45,0.3,0);
+                    follower.manual(0.45,-0.3,0);
 
                     pathState = 9;
 
