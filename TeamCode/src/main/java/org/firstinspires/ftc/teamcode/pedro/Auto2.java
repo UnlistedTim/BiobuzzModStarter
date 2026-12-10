@@ -691,6 +691,7 @@ public class Auto2 extends OpMode {
                 {
                 if(colorRed) follower.follow( pathsflowerHshootLred());
                 else follower.follow( pathsflowerLshootHblue());
+                dist=32;
                 pathState=44;
                 }
 
@@ -733,11 +734,18 @@ public class Auto2 extends OpMode {
                     else {
                         follower.follow(pathflowerLflowerHblue());
                     }
+                    rbga.timer(0);
                     //Flipper.setPosition(rbga.flippermid);
                     pathState = 62;
                 }
                 break;
 
+            case 61:
+                if(rbga.timer(300)) {
+                    Flipper.setPosition(rbga.flippermid);
+                    pathState = 62;
+                }
+                break;
 
 
 
@@ -780,10 +788,12 @@ public class Auto2 extends OpMode {
 
                     if(flagstarttarget) {
                         pathState = 72;
+                        dist=32;
 
                     }//redL tip high.
                     else {
                         pathState=75;
+                        dist=31.78;
                     }
 
                 }
