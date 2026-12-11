@@ -25,7 +25,7 @@ public class Auto2 extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private Pose pose,targetPose;
-    private double targetH,flyCurrentVel,dist = 32 ,targetflyvel,Ty=0;//35.36
+    private double targetH,flyCurrentVel,dist = 33.3 ,targetflyvel,Ty=0;//35.36
     private double intaketarvel = 1600, intakecurvel;
 
     private CRServo reverseRoller;
@@ -561,7 +561,7 @@ public class Auto2 extends OpMode {
 //
             case 6:
                 if(rbga.timer(1500)) {
-                    follower.manual(-0.1,0.3,0);
+                    follower.manual(-0.2,0.2,0);
 
                     pathState = 7;
 
@@ -570,7 +570,7 @@ public class Auto2 extends OpMode {
 
             case 7:
                 if(rbga.timer(2000)) {
-                    follower.manual(0.45,-0.3,0);
+                    follower.manual(0.4,-0.35,0);
 
                     pathState = 9;
 
@@ -595,7 +595,7 @@ public class Auto2 extends OpMode {
                 if (!follower.isBusy()){
                     if(limedetect(limeindex)) pathState=11;
                     else
-                    { dist= 32.5;
+                    { dist= 33.5;
                         pathState=14;
                     }
                 }
@@ -620,7 +620,7 @@ public class Auto2 extends OpMode {
                 break;
 
             case 13:
-                if(rbga.timer(2000) )
+                if(rbga.timer(2500) )
                    pathState=14;
                break;
 
@@ -691,7 +691,7 @@ public class Auto2 extends OpMode {
                 {
                 if(colorRed) follower.follow( pathsflowerHshootLred());
                 else follower.follow( pathsflowerLshootHblue());
-                dist=32;
+                dist=33.3;
                 pathState=44;
                 }
 
@@ -788,12 +788,12 @@ public class Auto2 extends OpMode {
 
                     if(flagstarttarget) {
                         pathState = 72;
-                        dist=32;
+                        dist=33.3;
 
                     }//redL tip high.
                     else {
                         pathState=75;
-                        dist=32.5;
+                        dist=33.5;
                     }
 
                 }
