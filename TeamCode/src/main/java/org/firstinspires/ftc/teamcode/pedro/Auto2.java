@@ -396,11 +396,11 @@ public class Auto2 extends OpMode {
 
         // add your other methods needed in the loop here
 
-        telemetry.addData("X", follower.pose().x());
-        telemetry.addData("Y", follower.pose().y());
-        telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
-        telemetry.addData("Follower Mode", follower.mode());
-        telemetry.update();
+//        telemetry.addData("X", follower.pose().x());
+//        telemetry.addData("Y", follower.pose().y());
+//        telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+//        telemetry.addData("Follower Mode", follower.mode());
+//        telemetry.update();
     }
 
     boolean shoot(){
@@ -897,15 +897,14 @@ public class Auto2 extends OpMode {
 
 
     {
-
         result= Limelight.getLatestResult();
-
         if(result.isValid())
-        {Ty=result.getTy();
-            return true;}
+        {
+            Ty=result.getTy();
+            return true;
+        }
 
         return false;
-
 
     }
 
