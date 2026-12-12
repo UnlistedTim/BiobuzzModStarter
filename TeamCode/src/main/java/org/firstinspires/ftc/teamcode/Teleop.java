@@ -44,6 +44,8 @@ public class Teleop extends LinearOpMode  {
     Pose pose =  new Pose(0,0,0);
     public base rbg ;
 
+
+
     public boolean fieldCentric = true;
 
     private DcMotorEx intakeBack,intakeFront, flyWheel,  leftFront, rightFront, leftBack, rightBack;
@@ -257,7 +259,7 @@ public class Teleop extends LinearOpMode  {
                 case ALIGN:
 
 
-                    if(align()||stoptimers(1500,align)) {
+                    if(align()||stoptimers(1000,align)) {
 
                            state=State.OUTTAKE;
                           // intakeBack.setPower(-0.7);
@@ -423,8 +425,6 @@ public class Teleop extends LinearOpMode  {
 
     public boolean align(){
 
-        telemetry.addData("Angle error", targetHeading - currentHeading);
-        telemetry.update();
 
         double turnp=rbg.flooralign(currentHeading,targetHeading-3);//3 degree cal;
         leftFront.setPower(turnp);
@@ -714,7 +714,7 @@ public class Teleop extends LinearOpMode  {
 
     public void mecanumRobotDrive(double y, double x, double rx){
 
-        telemetry.addData("Color factor", colorFactor);
+//        telemetry.addData("Color factor", colorFactor);
 
         y*= colorFactor;
         x*=colorFactor;

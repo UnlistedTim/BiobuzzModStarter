@@ -198,7 +198,7 @@ public class ModStarterDebug extends LinearOpMode  {
     public static double leftRollerPower = 0, rightRollerPower = 0;
 
     public static double targetHeadingPIDTest = 0;
-    public static double driveP = 0.01, driveI = 0, driveD = 0.0008, driveKs = 0.09;
+    public static double driveP = 0.015, driveI = 0, driveD = 0.0008, driveKs = 0.13;
 
 
     public static int openDoor = 0;
@@ -244,7 +244,7 @@ public class ModStarterDebug extends LinearOpMode  {
 
         List<LynxModule> allHubs = hardwareMap.getAll(LynxModule.class);
         initalize();
-        drivePID.setTolerance(2);
+        drivePID.setTolerance(1);
 
 
 //        Pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, startX, startY, AngleUnit.RADIANS, startHeading));
@@ -325,7 +325,6 @@ public class ModStarterDebug extends LinearOpMode  {
 
 
 
-            dashboardTelemetry.addData("Flywhel vel", flyCurrentVel);
 ////            dashboardTelemetry.addData("Flywhel current", Flywheel.getCurrent(CurrentUnit.MILLIAMPS));
 ////
 //            dashboardTelemetry.addData("Current X", pose.x());
@@ -333,7 +332,7 @@ public class ModStarterDebug extends LinearOpMode  {
 //            dashboardTelemetry.addData("Current theta", Math.toDegrees(pose.heading()));
             dashboardTelemetry.addData("distance", dist);
 
-            dashboardTelemetry.update();
+
 
 //            mecanumRobotCentricDrive(-gamepad1.right_stick_y, gamepad1.right_stick_x, gamepad1.left_stick_x);
 
@@ -356,21 +355,29 @@ public class ModStarterDebug extends LinearOpMode  {
 
 
             double turn =  mecanumPID(Math.toDegrees(pose.heading()),targetHeadingPIDTest);
+
+            if (!drivePID.atSetPoint()){
+                leftFront.setPower(turn);
+                leftBack.setPower(turn);
+                rightFront.setPower(-turn);
+                rightBack.setPower(-turn);
+
+            }
+
+            else{
+                leftFront.setPower(0);
+                leftBack.setPower(0);
+                rightFront.setPower(0);
+                rightBack.setPower(0);
+
+            }
+
+
             //
-//
-//            if (!drivePID.atSetPoint()){
-//                leftFront.setPower(turn);
-//                leftBack.setPower(turn);
-//                rightFront.setPower(-turn);
-//                rightBack.setPower(-turn);
-//
-//            }
-//            else{
-//                leftFront.setPower(0);
-//                leftBack.setPower(0);
-//                rightFront.setPower(0);
-//                rightBack.setPower(0);
-//            }
+
+
+
+            dashboardTelemetry.update();
 
 
 
@@ -594,9 +601,16 @@ public class ModStarterDebug extends LinearOpMode  {
     }
 
     public double mecanumPID(double currentHeading, double targetHeading){
-        double error = ((targetHeading - currentHeading + 540) % 360) - 180;
-//        dashboardTelemetry.addData("error",error);
-        return drivePID.calculate(error) - Math.signum(error) * driveKs;
+        double error = targetHeading-currentHeading;
+        if (Math.abs(error) > 180) error =-Math.signum(error) *Math.abs(360-Math.abs(error));// change rotation direction
+
+        double power = drivePID.calculate(error) -Math.signum(error) * driveKs;
+        dashboardTelemetry.addData("error",error);
+        dashboardTelemetry.addData("power",power);
+        dashboardTelemetry.addData("Ff comp" ,-Math.signum(error) * driveKs);
+        dashboardTelemetry.addData("PID comp" ,drivePID.calculate(error));
+
+        return power;
 
 
 

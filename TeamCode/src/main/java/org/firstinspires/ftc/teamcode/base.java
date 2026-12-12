@@ -15,11 +15,13 @@ public class base  {// to save common data and function.
     public final double ticksPerDegree =113.7777; // 114.02
     public double timerecord;
 
+    public double testPidPower = 0, testFFpower = 0;
+
 
     private PIDController drivePID = new PIDController(0.015,0,0.0008);
     //   private PIDController drivePID = new PIDController(0.01,0,0.0008);
 
-    public final double driveKs = 0.1;
+    public final double driveKs = 0.13;
    public ElapsedTime basetime = new ElapsedTime();
     double []   currentBuffer= {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
@@ -104,11 +106,15 @@ public class base  {// to save common data and function.
 
 
 
+
         if (Math.abs(error) > 180) error =-Math.signum(error) *Math.abs(360-Math.abs(error));// change rotation direction
         if (Math.abs(error)< 1)return turnPower;
         turnPower= drivePID.calculate(error);
 
         turnPower+= Math.signum(turnPower) * driveKs;
+//
+//        testPidPower = drivePID.calculate(error);
+//        testFFpower = Math.signum(turnPower) * driveKs;
 
         return turnPower;
 
