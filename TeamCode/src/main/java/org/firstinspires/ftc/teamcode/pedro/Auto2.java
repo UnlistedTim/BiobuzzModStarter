@@ -577,7 +577,7 @@ public class Auto2 extends OpMode {
                 }
                 break;
             case 9:
-                if(rbga.timer(2800)) {
+                if(rbga.timer(3400)) {
 
                     if(colorRed)
                         follower.follow(pathcornershootLred());
